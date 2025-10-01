@@ -1,0 +1,337 @@
+/* Font & Body */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+.me-2 {
+  cursor: default;
+}
+.container-fluid {
+  cursor: default;
+}
+
+/* ===== typing animations (triggered only when .play ditambahkan) ===== */
+
+/* Judul (dari kiri ke kanan) */
+.typing-title {
+  color: black;
+  font-size: 2.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #000;
+  width: 0; /* penting: kembali ke 0 saat animasi non-aktif */
+}
+
+/* saat class .play ada -> jalankan animasi */
+.typing-title.play {
+  animation: typing 2s steps(30, end) forwards, blink 0.6s step-end infinite;
+}
+
+/* Subjudul (dari kanan ke kiri) */
+.typing-subtitle {
+  color: black;
+  font-size: 1.1rem;
+  margin-top: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  border-left: 3px solid #000;
+  width: 0;
+  margin-left: auto; /* dorong ke kanan */
+  margin-bottom: 40px;
+}
+
+/* saat class .play ada -> jalankan animasi (dengan delay) */
+.typing-subtitle.play {
+  animation: typingReverse 2.5s steps(40, end) forwards,
+    blinkLeft 0.6s step-end infinite;
+  animation-delay: 2s; /* nunggu judul selesai */
+}
+
+/* Keyframes (sama seperti yang sudah dipakai) */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes typingReverse {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes blink {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #000;
+  }
+}
+@keyframes blinkLeft {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #000;
+  }
+}
+
+/* Section Fullscreen */
+section {
+  min-height: 100vh;
+  padding: 60px 20px;
+}
+
+/* Hero Section */
+.hero {
+  background: url("https://i.ibb.co/3rZcXgw/blueprint-bg.jpg") center/cover
+    no-repeat;
+  position: relative;
+}
+
+.fw-bold {
+  color: black;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(249, 247, 247, 0.6);
+}
+.hero .container {
+  position: relative;
+  z-index: 2;
+}
+/* ===== Tombol Elegan (Karya Kami) ===== */
+.btn-arch-2 {
+  text-decoration: none;
+  position: relative;
+  padding: 12px 28px;
+  background: none;
+  border: none;
+  color: black;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.btn-arch-2::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 50%;
+  bottom: 0;
+  background: black;
+  transition: all 0.3s ease;
+}
+
+.btn-arch-2:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* Portofolio */
+/* Portfolio Section */
+.portfolio {
+  min-height: 100vh;
+  padding: 60px 5%;
+  text-align: center;
+  background: #fff;
+}
+
+.portfolio h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: #222;
+}
+
+/* Grid Card Vertikal */
+.portfolio-vertical {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.card2 {
+  overflow: hidden;
+  position: relative;
+  border-radius: 30px;
+  cursor: default;
+}
+
+.card2 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 30px;
+  transition: transform 0.3s ease;
+}
+
+.card2:hover img {
+  transform: scale(1.1); /* zoom dikit pas hover */
+}
+
+.card2 p {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+
+/* Layanan */
+.card {
+  cursor: default;
+  border: none;
+  border-radius: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  cursor: default;
+  transform: translateY(-10px);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Kontak */
+.kontak {
+  background: url("https://i.ibb.co/6tHnK7N/building-contact.jpg") center/cover
+    no-repeat;
+  position: relative;
+}
+.h2 {
+  color: #fff;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+
+  font-weight: 600;
+  cursor: default;
+  margin-bottom: 32px;
+}
+.kontak::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+}
+.kontak .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Navbar Hover */
+.navbar-nav .nav-link {
+  position: relative;
+  transition: color 0.3s;
+}
+.navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #f1c40f;
+  left: 0;
+  bottom: 0;
+  transition: width 0.3s;
+}
+.navbar-nav .nav-link:hover {
+  color: #f1c40f;
+}
+.navbar-nav .nav-link:hover::after {
+  width: 100%;
+}
+/* === Responsive Fix === */
+
+/* Portfolio responsive */
+.portfolio-vertical {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+  flex-wrap: nowrap;
+  overflow-x: auto; /* biar bisa scroll di hp */
+}
+
+.card2 {
+  flex: 1;
+  min-width: 180px;
+  max-width: 220px;
+  height: 400px;
+  background: #999;
+  border-radius: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+/* Hover (desktop) */
+@media (hover: hover) {
+  .card2:hover {
+    flex: 2; /* ngebuka melebar */
+    background: #555;
+  }
+}
+
+/* Mobile tweaks */
+@media (max-width: 768px) {
+  .portfolio-vertical {
+    flex-wrap: wrap; /* biar jadi grid pas di hp */
+    overflow-x: hidden;
+  }
+  .card2 {
+    flex: 1 1 100%;
+    max-width: 100%;
+    height: 250px;
+  }
+}
+
+/* Hero responsive */
+.hero h1 {
+  font-size: 2.2rem;
+}
+.hero p {
+  font-size: 1.1rem;
+}
+
+/* Layanan grid */
+@media (max-width: 992px) {
+  .layanan .col-md-4 {
+    flex: 0 0 50%; /* tablet = 2 kolom */
+    max-width: 50%;
+  }
+}
+@media (max-width: 576px) {
+  .layanan .col-md-4 {
+    flex: 0 0 100%; /* hp = 1 kolom */
+    max-width: 100%;
+  }
+}
